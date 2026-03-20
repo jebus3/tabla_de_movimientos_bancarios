@@ -1,0 +1,170 @@
+.wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.table th {
+  background: #f1f5f9;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: #475569;
+  border-bottom: 2px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.table th.sortable:hover {
+  background: #e2e8f0;
+}
+
+.table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+  white-space: nowrap;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover td {
+  background: #f8fafc;
+}
+
+.rowFailed td {
+  background: #f8f8f8;
+  color: #94a3b8;
+}
+
+.rowFailed td span {
+  text-decoration: line-through;
+}
+
+.credit {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.debit {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.badgeCompleted {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.badgePending {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.badgeFailed {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Skeleton */
+.skeletonRow td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.skeletonBlock {
+  height: 16px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Info tooltip */
+.infoCell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.infoIcon {
+  cursor: default;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.tooltip {
+  display: none;
+  position: absolute;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #1e293b;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.infoCell:hover .tooltip {
+  display: block;
+}
+
+/* Estados vacío y error */
+.emptyState,
+.errorState {
+  text-align: center;
+  padding: 48px 16px;
+  color: #64748b;
+}
+
+.errorState {
+  color: #dc2626;
+}
+
+.retryButton {
+  margin-top: 12px;
+  padding: 8px 20px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.retryButton:hover {
+  background: #1d4ed8;
+}
+
+.sortIcon {
+  margin-left: 4px;
+  font-size: 0.7rem;
+}
