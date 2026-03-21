@@ -1,20 +1,28 @@
 .btn {
   padding: 8px 18px;
-  background: #2563eb;
-  color: #fff;
+  background: var(--neon);
+  color: #1a2e00;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius);
   cursor: pointer;
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: background 0.15s;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: var(--font-headline);
+  letter-spacing: 0.02em;
+  transition: opacity 0.15s, transform 0.15s;
+  white-space: nowrap;
 }
 
 .btn:hover:not(:disabled) {
-  background: #1d4ed8;
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: default;
 }

@@ -3,14 +3,15 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 12px 0;
-  font-size: 0.875rem;
-  color: #475569;
+  gap: 10px;
+  padding: 6px 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
 .info {
-  min-width: 160px;
+  min-width: 140px;
+  font-size: 0.75rem;
 }
 
 .controls {
@@ -20,48 +21,63 @@
 }
 
 .btn {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #cbd5e1;
-  background: #fff;
-  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-high);
+  border-radius: var(--radius);
   cursor: pointer;
-  font-size: 1rem;
-  color: #1e293b;
-  transition: background 0.15s;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: all 0.15s;
 }
 
 .btn:hover:not(:disabled) {
-  background: #f1f5f9;
+  border-color: var(--neon);
+  color: var(--neon);
+  background: var(--neon-dim);
 }
 
 .btn:disabled {
-  opacity: 0.35;
+  opacity: 0.25;
   cursor: default;
 }
 
 .pageIndicator {
   min-width: 32px;
   text-align: center;
-  font-weight: 600;
-  color: #2563eb;
+  font-weight: 700;
+  font-family: var(--font-headline);
+  color: var(--neon);
+  font-size: 0.82rem;
 }
 
 .sizeSelector {
   display: flex;
   align-items: center;
   gap: 8px;
+  font-size: 0.75rem;
 }
 
 .sizeSelector select {
   padding: 5px 8px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-size: 0.875rem;
-  color: #1e293b;
-  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font-size: 0.78rem;
+  color: var(--text);
+  background: var(--surface-high);
   cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.sizeSelector select:focus {
+  border-color: var(--neon);
+}
+
+.sizeSelector select option {
+  background: var(--surface-highest);
 }

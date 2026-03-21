@@ -1,23 +1,82 @@
+/* ── Dark theme (default) ── */
+:root {
+  --bg:              #011111;
+  --surface-low:     #031616;
+  --surface:         #061d1d;
+  --surface-high:    #0a2323;
+  --surface-highest: #0f2a2a;
+
+  --neon:            #A3FF00;
+  --neon-dim:        rgba(163,255,0,0.12);
+
+  --text:            #e1f5f4;
+  --text-muted:      #9bafae;
+  --text-faint:      rgba(175,239,221,0.4);
+
+  --secondary:       #afefdd;
+  --tertiary:        #45d8ed;
+  --error:           #ff7351;
+
+  --border:          rgba(255,255,255,0.06);
+  --border-strong:   rgba(255,255,255,0.12);
+
+  --radius:          0.5rem;
+  --radius-lg:       0.75rem;
+
+  --font-headline:   'Plus Jakarta Sans', sans-serif;
+  --font-body:       'Manrope', sans-serif;
+}
+
+/* ── Light theme ── */
+[data-theme="light"] {
+  --bg:              #f0f7f0;
+  --surface-low:     #ffffff;
+  --surface:         #f5faf5;
+  --surface-high:    #e8f3e8;
+  --surface-highest: #d8ebd8;
+
+  --neon:            #4a8000;
+  --neon-dim:        rgba(74,128,0,0.10);
+
+  --text:            #0f2a0f;
+  --text-muted:      #4a6a4a;
+  --text-faint:      rgba(30,80,30,0.4);
+
+  --secondary:       #1a6b4a;
+  --tertiary:        #0077a0;
+  --error:           #c0392b;
+
+  --border:          rgba(0,0,0,0.08);
+  --border-strong:   rgba(0,0,0,0.15);
+}
+
+/* ── Base ── */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  transition: background-color 0.25s, color 0.25s;
+}
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 14px;
-  color: #1e293b;
-  background-color: #f1f5f9;
+  color: var(--text);
+  background-color: var(--bg);
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s, color 0.25s;
 }
 
-#root {
-  min-height: 100vh;
-}
+#root { min-height: 100vh; }
 
-.card {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-}
+input, select, button { font-family: var(--font-body); }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface-highest); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
