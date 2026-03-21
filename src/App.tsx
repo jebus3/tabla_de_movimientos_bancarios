@@ -3,6 +3,7 @@ import { TransactionTable } from './components/TransactionTable/TransactionTable
 import { Filters } from './components/Filters/Filters'
 import { Pagination } from './components/Pagination/Pagination'
 import { ExportButton } from './components/ExportButton/ExportButton'
+import styles from './App.module.css'
 import './index.css'
 
 function App() {
@@ -13,28 +14,37 @@ function App() {
   } = useTransactions()
 
   return (
-    <div style={{ maxWidth: 1280, margin: '0 auto', padding: '24px 16px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-        <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#1e293b', margin: 0 }}>
-          Movimientos Bancarios
-        </h1>
-        <ExportButton filters={filters} />
-      </div>
+    <div className={styles.layout}>
+      <header className={styles.header}>
+        <div className={styles.headerInner}>
+          <div>
+            <h1 className={styles.title}>Movimientos Bancarios</h1>
+            <p className={styles.subtitle}>Historial de transacciones de clientes</p>
+          </div>
+          <ExportButton filters={filters} />
+        </div>
+      </header>
 
-      <Filters filters={filters} onFilterChange={setFilters} onClear={clearFilters} />
+      <main className={styles.main}>
+        <Filters filters={filters} onFilterChange={setFilters} onClear={clearFilters} />
 
-      <TransactionTable data={data} loading={loading} error={error} onRetry={retry} />
+        <div className={styles.tableCard}>
+          <TransactionTable data={data} loading={loading} error={error} onRetry={retry} />
 
-      {!error && (
-        <Pagination
-          page={page}
-          totalPages={totalPages}
-          total={total}
-          pageSize={pageSize}
-          onPageChange={setPage}
-          onPageSizeChange={setPageSize}
-        />
-      )}
+          {!error && (
+            <div className={styles.paginationWrapper}>
+              <Pagination
+                page={page}
+                totalPages={totalPages}
+                total={total}
+                pageSize={pageSize}
+                onPageChange={setPage}
+                onPageSizeChange={setPageSize}
+              />
+            </div>
+          )}
+        </div>
+      </main>
     </div>
   )
 }
