@@ -1,6 +1,6 @@
-# Tabla de Movimientos Bancarios
+# Tabla de Movimientos Bancarios — yol1.com
 
-Módulo interno para operadores de un banco digital. Permite revisar el historial de transacciones de cuentas de clientes con filtros, paginación y exportación a CSV.
+Módulo interno para operadores de un banco digital. Permite revisar el historial de transacciones de cuentas de clientes con filtros, paginación, exportación a CSV y soporte de tema claro/oscuro.
 
 ---
 
@@ -21,19 +21,40 @@ npm run test
 
 ---
 
-## Qué se construyó
+## Funcionalidades
 
-- Tabla con 220 registros mock generados con seed fijo (reproducibles)
-- Filtros por fecha, tipo, estado, moneda, monto mínimo/máximo y búsqueda con debounce de 300ms
-- Filtros sincronizados con la URL como query params, se pueden compartir como link directo
-- Paginación server-side simulada con opciones de 10, 25 y 50 registros por página
-- pageSize persistido en localStorage
+### Tabla de transacciones
+- 220 registros mock generados con seed fijo (siempre reproducibles)
+- Columnas: Fecha, Descripción, Tipo, Estado, Monto, Cuenta Origen, Destino (tooltip hover)
+- Ordenamiento por Fecha y Monto clickeando el header de la columna (toggle asc/desc)
+- Filas con estado `failed` visualmente diferenciadas
+- Montos en verde para créditos, rojo para débitos
 - Skeleton loader animado mientras carga (sin spinner)
-- Estado de error con botón de reintentar
+- Estado de error con botón "Reintentar"
 - Estado vacío cuando no hay resultados
-- Exportación a CSV con todos los registros filtrados (no solo la página visible)
-- Ordenamiento por fecha y monto clickeando el header de la columna
-- Tooltip con cuenta destino al hacer hover en la columna de info
+
+### Filtros
+- Rango de fechas (desde / hasta)
+- Tipo: Crédito / Débito / Todos
+- Estado: Completada / Pendiente / Fallida / Todos
+- Moneda: USD / EUR / CLP / BTC / Todas
+- Monto mínimo y máximo
+- Búsqueda por descripción, cuenta o ID con debounce de 300ms
+- Botón para limpiar todos los filtros
+- Filtros sincronizados con la URL como query params — los links se pueden compartir directamente
+
+### Paginación
+- Server-side simulada: el mock server filtra y pagina antes de responder
+- Opciones de 10, 25 y 50 registros por página
+- Botones: primera, anterior, siguiente, última
+- Tamaño de página persistido en `localStorage`
+
+### Exportación CSV
+- Exporta todos los registros que coinciden con los filtros activos, no solo la página visible
+- Headers en español
+- Montos como números planos, moneda en columna separada
+- Nombre del archivo: `movimientos-YYYY-MM-DD.csv`
+- Generado con Blob nativo, sin librerías externas
 
 ### Formateo de montos
 
@@ -44,6 +65,11 @@ npm run test
 | CLP    | `$150.000` (sin decimales) |
 | BTC    | `₿0.00123456` (8 decimales) |
 
+### Tema claro / oscuro
+- Botón en el header para alternar entre dark mode y light mode
+- Preferencia guardada en `localStorage` y restaurada al recargar
+- Transición suave entre temas con CSS custom properties
+
 ---
 
 ## Stack
@@ -52,22 +78,52 @@ npm run test
 - Vite
 - CSS Modules
 - Vitest para tests
+- Fuentes: Plus Jakarta Sans + Manrope vía Google Fonts
+
+---
+
+## Estructura del proyecto
+
+```
+src/
+  components/
+    ExportButton/
+    Filters/
+    Pagination/
+    ThemeToggle/
+    TransactionTable/   ← incluye SkeletonRow
+  hooks/
+    useTransactions.ts  ← toda la lógica de fetching, filtros y paginación
+    useTheme.ts         ← manejo del tema claro/oscuro
+  services/
+    mockServer.ts       ← simula el backend con delay y errores aleatorios
+  data/
+    transactions.ts     ← 220 registros mock con seed fijo
+  utils/
+    buildQueryParams.ts
+    exportCsv.ts
+    formatCurrency.ts
+  types/
+    index.ts
+  App.tsx
+  main.tsx
+```
 
 ---
 
 ## Tests
 
-Se cubren dos módulos con 21 tests en total:
+21 tests cubriendo los módulos de lógica pura:
 
-- `formatCurrency` — todos los casos de moneda (USD, EUR, CLP, BTC)
-- `mockServer` — filtros, paginación, errores aleatorios
+- `formatCurrency` — un caso por cada moneda (USD, EUR, CLP, BTC)
+- `mockServer` — filtros por tipo, estado, moneda, monto, búsqueda, paginación y errores aleatorios
 
 ---
 
 ## Notas sobre el proceso
 
-Al ser una prueba técnica, se tomaron algunas libertades que en un proyecto real no correspondería:
+Al ser una prueba técnica, se tomaron algunas libertades que en un proyecto real no corresponderían:
 
-- **Se trabajó directamente en `main`** sin crear ramas por feature. En un flujo normal habría una rama por cada componente o módulo y se haría PR antes de mergear.
-- **Los commits no siguen un estándar estricto de equipo** (sin conventional commits acordados, sin templates).
-- El mock server simula un 10% de errores aleatorios para probar el estado de error — en producción eso no existiría.
+- **Se trabajó directamente en `main`** sin crear ramas por feature. En un flujo normal habría una rama por componente o módulo y se haría PR antes de mergear.
+- **Los commits no siguen un estándar estricto de equipo** (sin conventional commits acordados ni templates).
+- El mock server simula un 10% de errores aleatorios para poder probar el estado de error — en producción eso no existiría.
