@@ -77,7 +77,7 @@ npm run test
 - React 18 + TypeScript (sin `any`)
 - Vite
 - CSS Modules
-- Vitest para tests
+- Vitest + @testing-library/react para tests
 - Fuentes: Plus Jakarta Sans + Manrope vía Google Fonts
 
 ---
@@ -90,11 +90,12 @@ src/
     ExportButton/
     Filters/
     Pagination/
-    ThemeToggle/
+    ThemeToggle/        ← botón light/dark mode
     TransactionTable/   ← incluye SkeletonRow
   hooks/
-    useTransactions.ts  ← toda la lógica de fetching, filtros y paginación
-    useTheme.ts         ← manejo del tema claro/oscuro
+    useTransactions.ts       ← toda la lógica de fetching, filtros y paginación
+    useTransactions.test.ts
+    useTheme.ts              ← manejo del tema claro/oscuro
   services/
     mockServer.ts       ← simula el backend con delay y errores aleatorios
   data/
@@ -113,10 +114,11 @@ src/
 
 ## Tests
 
-21 tests cubriendo los módulos de lógica pura:
+31 tests en total cubriendo lógica pura y el hook principal:
 
 - `formatCurrency` — un caso por cada moneda (USD, EUR, CLP, BTC)
 - `mockServer` — filtros por tipo, estado, moneda, monto, búsqueda, paginación y errores aleatorios
+- `useTransactions` — estados de carga, error, retry, setFilters, clearFilters, setPageSize, sincronización con URL y persistencia en localStorage
 
 ---
 
