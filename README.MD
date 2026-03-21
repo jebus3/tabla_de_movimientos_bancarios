@@ -1,267 +1,73 @@
-### Contexto
+# Tabla de Movimientos Bancarios
 
-
-
-Debes construir el módulo de historial de transacciones que usan los operadores internos de un banco digital para revisar los movimientos de las cuentas de clientes.
-
-
+Módulo interno para operadores de un banco digital. Permite revisar el historial de transacciones de cuentas de clientes con filtros, paginación y exportación a CSV.
 
 ---
 
+## Cómo correr el proyecto
 
-
-### Entrega esperada
-
-
-
-- Repositorio en GitHub con README
-
-- App corriendo con `npm run dev`
-
-- Tiempo sugerido: 4 a 6 horas
-
-
-
----
-
-
-
-### Datos mock
-
-
-
-Debes crear un archivo que simule la respuesta de un servidor. Cada transacción debe tener esta forma:
-
-
-
-```typescript
-
-type Currency = 'USD' | 'EUR' | 'CLP' | 'BTC'
-
-type TransactionType = 'credit' | 'debit'
-
-type TransactionStatus = 'completed' | 'pending' | 'failed'
-
-
-
-interface Transaction {
-
-  id: string
-
-  date: string             // ISO 8601
-
-  description: string
-
-  type: TransactionType
-
-  status: TransactionStatus
-
-  amount: number
-
-  currency: Currency
-
-  accountOrigin: string
-
-  accountDestination: string
-
-}
-
+```bash
+npm install
+npm run dev
 ```
 
+La app queda disponible en `http://localhost:5173`.
 
+Para correr los tests:
 
-Genera al menos 200 registros variados para que la paginación y los filtros tengan sentido.
-
-
-
----
-
-
-
-### Requerimientos funcionales
-
-
-
-#### Tabla principal
-
-- Mostrar columnas: fecha, descripción, tipo, estado, monto con moneda, cuenta origen
-
-- El monto debe mostrarse formateado según la moneda usando `Intl.NumberFormat`:
-
-  - USD/EUR → símbolo y 2 decimales → `$1,234.56`
-
-  - CLP → sin decimales → `$1.234`
-
-  - BTC → 8 decimales → `₿0.00123456`
-
-- Las filas de tipo `debit` deben mostrar el monto en rojo, `credit` en verde
-
-- Las filas con estado `failed` deben tener un estilo visual diferenciado
-
-
-
-#### Filtros
-
-- Rango de fechas: desde / hasta
-
-- Tipo: crédito / débito / todos
-
-- Estado: completed / pending / failed / todos
-
-- Moneda: USD / EUR / CLP / BTC / todas
-
-- Monto mínimo y máximo
-
-- Búsqueda por descripción (debounce de 300ms)
-
-- Botón para limpiar todos los filtros a la vez
-
-- Los filtros deben reflejarse en la URL como query params
-
-
-
-#### Paginación server-side simulada
-
-
-
-La función que simula el servidor debe recibir los filtros y página, y retornar solo el slice correspondiente:
-
-
-
-```typescript
-
-interface FetchParams {
-
-  page: number
-
-  pageSize: number
-
-  filters: {
-
-    dateFrom?: string
-
-    dateTo?: string
-
-    type?: TransactionType
-
-    status?: TransactionStatus
-
-    currency?: Currency
-
-    amountMin?: number
-
-    amountMax?: number
-
-    search?: string
-
-  }
-
-}
-
-
-
-interface FetchResult {
-
-  data: Transaction[]
-
-  total: number
-
-  page: number
-
-  pageSize: number
-
-  totalPages: number
-
-}
-
+```bash
+npm run test
 ```
 
+---
 
+## Qué se construyó
 
-- Opciones de page size: 10, 25, 50
+- Tabla con 220 registros mock generados con seed fijo (reproducibles)
+- Filtros por fecha, tipo, estado, moneda, monto mínimo/máximo y búsqueda con debounce de 300ms
+- Filtros sincronizados con la URL como query params, se pueden compartir como link directo
+- Paginación server-side simulada con opciones de 10, 25 y 50 registros por página
+- pageSize persistido en localStorage
+- Skeleton loader animado mientras carga (sin spinner)
+- Estado de error con botón de reintentar
+- Estado vacío cuando no hay resultados
+- Exportación a CSV con todos los registros filtrados (no solo la página visible)
+- Ordenamiento por fecha y monto clickeando el header de la columna
+- Tooltip con cuenta destino al hacer hover en la columna de info
 
-- Simular un delay de 600ms con `setTimeout`
+### Formateo de montos
 
-- Simular errores aleatorios un 10% de las veces
-
-
-
-#### Exportar CSV
-
-- Exportar solo los registros que coinciden con los filtros activos
-
-- El archivo debe llamarse `movimientos-{fecha-actual}.csv`
-
-- Las columnas deben tener headers en español
-
-- Los montos en el CSV deben ser números planos, la moneda en columna separada
-
-
+| Moneda | Formato |
+|--------|---------|
+| USD    | `$1,234.56` |
+| EUR    | `€1,234.56` |
+| CLP    | `$150.000` (sin decimales) |
+| BTC    | `₿0.00123456` (8 decimales) |
 
 ---
 
+## Stack
 
-
-### Requerimientos técnicos
-
-
-
-- React + TypeScript sin `any`
-
-- Manejo del estado de filtros con `useReducer` o estado centralizado
-
-- Custom hook `useTransactions` que encapsule toda la lógica de fetching, paginación y filtros
-
-- Skeleton loaders mientras carga (no spinner genérico)
-
-- Estado de error con opción de reintentar la petición
-
-- Estado vacío con mensaje cuando no hay resultados
-
-- Filtros sincronizados con la URL usando `URLSearchParams`
-
-
+- React 18 + TypeScript (sin `any`)
+- Vite
+- CSS Modules
+- Vitest para tests
 
 ---
 
+## Tests
 
+Se cubren dos módulos con 21 tests en total:
 
-### Criterios de evaluación
-
-
-
-| Criterio 
-
-|---|---|
-
-| Funcionamiento correcto de filtros y paginación
-
-| Calidad del tipado TypeScript 
-
-| Arquitectura y organización del código
-
-| UX: skeletons, errores, vacío, feedback visual
-
-| Exportación CSV correcta
-
-| Bonus: tests
-
-
+- `formatCurrency` — todos los casos de moneda (USD, EUR, CLP, BTC)
+- `mockServer` — filtros, paginación, errores aleatorios
 
 ---
 
+## Notas sobre el proceso
 
+Al ser una prueba técnica, se tomaron algunas libertades que en un proyecto real no correspondería:
 
-### Bonus (opcional pero valorado)
-
-
-
-- Test unitario del hook `useTransactions` con Vitest
-
-- Test del helper de formateo de montos
-
-- Columna con tooltip que muestra cuenta destino al hacer hover
-
-- Ordenamiento por columna (fecha, monto) manteniendo los filtros activos
-
-- Persistir el pageSize seleccionado en `localStorage`
+- **Se trabajó directamente en `main`** sin crear ramas por feature. En un flujo normal habría una rama por cada componente o módulo y se haría PR antes de mergear.
+- **Los commits no siguen un estándar estricto de equipo** (sin conventional commits acordados, sin templates).
+- El mock server simula un 10% de errores aleatorios para probar el estado de error — en producción eso no existiría.
